@@ -1,5 +1,7 @@
 # Answer Orbit
 
+[Open the interactive workbench](https://harsh23kashyap.github.io/answer-orbit/) · [GitHub repository](https://github.com/Harsh23Kashyap/answer-orbit)
+
 A choice-order workbench inspired by Huan Zhang and collaborators’ benchmark-contamination research. It follows original answer identities through all 24 orders, reproduces a published matching calculation, and tests a fixed worst-order aggregation rule against seven controls.
 
 The primary result is negative. Worst-order margin answers 78/160 held-out ARC-Challenge questions correctly (48.75%); the full probability mean answers 84/160 (52.50%). The proposed gain is −3.75 percentage points with a paired 95% interval [−8.765625,−0.625]. The frozen +5-point/positive-interval target was missed. All controls remain visible.

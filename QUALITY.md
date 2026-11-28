@@ -1,6 +1,6 @@
 # Website quality record
 
-28 November 2026. These are observed local checks; public hosting and official performance measurements are still pending. Numerical validation is documented separately in VALIDATION.md.
+28 November 2026. The application is public; local checks, hosted byte verification and official performance measurements are recorded separately. Numerical validation is documented separately in VALIDATION.md.
 
 ## Native browser review
 
@@ -37,4 +37,8 @@ The raw reports, native screenshots and downloads remain local under website/qa 
 
 The initial state has no automatic hero/model animation. Finite user-triggered mapping traces and probability transitions use bounded motion; reduced motion uses manual stepping. Fonts are self-hosted, preloaded and display optional to avoid late swaps. Figures are local SVG/PNG exports. Whole-case JSON is fetched on demand; the site performs no inference or analytics call.
 
-Official mobile/desktop PageSpeed, exact published runtime/head hashes and final delivery evidence will be added after publication. There is no claimed field/CrUX dataset or measured real-user latency.
+The measured runtime is 58c1684597a469ba21dc2bf897ec043b3bd917c7. Exact-head CI/Pages 46165104167 passed. All 258 served HTML/module/data/font/figure assets returned 200 and match local bytes; .nojekyll is a deployment marker excluded from HTTP checks. The live opening and actual saved negative result were checked natively. Later documentation-only commits preserve this runtime.
+
+Official PageSpeed report 07vkruzsik86xc3c3qyaef, 28 November 2026 at 21:58:50 IST, Lighthouse 13.6.0: performance/accessibility/best-practices/SEO are 100/100/100/100 on both mobile and desktop. Mobile FCP/LCP 933 ms, Speed Index 2463 ms, TBT 0 ms, CLS 0. Desktop FCP/LCP 273 ms, Speed Index 276 ms, TBT 0 ms, displayed CLS 0.003 (the calculator URL rounds it to 0). This is the first measurement of this runtime; no score retry was used. No field/CrUX data is available, and no real-user latency is claimed.
+
+Report: https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-answer-orbit/07vkruzsik86xc3c3qyaef?form_factor=mobile
