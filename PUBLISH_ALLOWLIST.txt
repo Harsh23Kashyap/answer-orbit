@@ -13,6 +13,7 @@ README.md
 SOURCES.md
 SOURCE_COVERAGE.md
 UI-REVIEW.md
+VALIDATION.md
 freeze.json
 inputs/author-reading.json
 inputs/independent-preparation.json
