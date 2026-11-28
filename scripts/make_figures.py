@@ -41,6 +41,10 @@ plt.rcParams.update(
 
 def save(fig, name):
     fig.savefig(OUT / (name + ".svg"), bbox_inches="tight")
+    svg = OUT / (name + ".svg")
+    svg.write_text(
+        "\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n"
+    )
     fig.savefig(OUT / (name + ".png"), dpi=180, bbox_inches="tight")
     plt.close(fig)
 
