@@ -11,3 +11,6 @@ results/private/
 website/qa/
 website/dist/
 PROTOCOL_DRAFT.md
+
+/results/native-recheck*.json
+/results/native-recheck*.jsonl

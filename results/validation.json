@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "bindings": {
+    "freeze.json": "289f69cf4f2d4f0d191abcd3cd87b95f8620ad59a45166c48823a162d45bb573",
+    "inputs/selection.json": "1a477af8d999fc32ff47a35bddc60d89c39ceac2b477f5036c2a320f978cf452",
+    "inputs/model-artifacts.json": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+    "results/native.jsonl": "b2e5fcd77263cf316c6b0366edefc2f2b1096097b90b73e739560f845ddc06bc",
+    "results/cases.json": "7c24854ae208ab8b7897fa48a270204775c58874ec58d97f01329b22f67d4049",
+    "results/analysis.json": "20fe3a0299b7dbb297d7b714d1bdae21745d2b33ca43e0b377caaa491a1ec617",
+    "results/native-recheck.json": "4ad2473c2338be1536b90ceb2229745cecb72924e6fc071e7f76d1a5360318ac"
+  },
+  "source": {
+    "passed": true,
+    "source_rows": 1471,
+    "selected": 240,
+    "requests": 5760,
+    "counts": {
+      "development": {
+        "source": 299,
+        "eligible": 280,
+        "selected": 80,
+        "exclusions": {
+          "position_reference": 12,
+          "duplicate_question": 2,
+          "not_four_choices": 4,
+          "ambiguous_choice_or_gold": 1
+        }
+      },
+      "test": {
+        "source": 1172,
+        "eligible": 1107,
+        "selected": 160,
+        "exclusions": {
+          "position_reference": 51,
+          "not_four_choices": 7,
+          "duplicate_question": 6,
+          "ambiguous_choice_or_gold": 1
+        }
+      }
+    },
+    "source_forwards": 0,
+    "scope": "Independent full source/schema/filter/rank/mapping/token reconstruction; no model or endpoint calculation."
+  },
+  "receipts": {
+    "passed": true,
+    "requests": 5760,
+    "source_input_identities": 5760,
+    "scope": "All original native receipts bound to selected source/prompt/token/artifact identities; repeat native execution is checked separately."
+  },
+  "analysis": {
+    "passed": true,
+    "questions": 240,
+    "orders": 5760,
+    "methods": 8,
+    "bootstrap_draws": 2000,
+    "scope": "Independent mapping/normalization/aggregation/accuracy/control-ceiling and bootstrap recount; source/native provenance checked separately."
+  },
+  "native_recheck": {
+    "passed": true,
+    "fixed_cases": 4,
+    "repeated_orders": 8,
+    "scope": "Exact prospective repeat IDs/orders, every original binding and actual repeat comparison independently checked."
+  },
+  "scope": "Full selected-source/token/native-receipt/aggregate/bootstrap checks with eight independently repeated native orders; every frozen input remains unchanged."
+}

@@ -1,0 +1,523 @@
+{
+  "passed": true,
+  "native_calls": 8,
+  "fixed_cases": 4,
+  "bindings": {
+    "freeze.json": "289f69cf4f2d4f0d191abcd3cd87b95f8620ad59a45166c48823a162d45bb573",
+    "inputs/model-artifacts.json": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+    "inputs/runtime.json": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+    "scripts/native_audit.py": "e6cdc0f6a238b04b241ff509241b0c1a097c551e3799504258ecdd9268fbc697",
+    "scripts/recheck.py": "15aae5ef3cb71ae4cb66f4770ba5ff218134b3065ff19a4187c792e9060ef879",
+    "inputs/private/cases.json": "82740b98dd24f8ced64eebd8fdeaf9c570640cb6aa0fbb4b8de62e691be36656",
+    "results/native.jsonl": "b2e5fcd77263cf316c6b0366edefc2f2b1096097b90b73e739560f845ddc06bc"
+  },
+  "scope": "Numeric repeat evidence and exact public request identities; original token sequences and full private native report remain local. Full source/token reconstruction and actual repeated execution were validated locally.",
+  "schema": "answer-orbit/public-native-repeat-v1",
+  "original_report_sha256": "4ad2473c2338be1536b90ceb2229745cecb72924e6fc071e7f76d1a5360318ac",
+  "comparisons": [
+    {
+      "id": "AIMS_2009_4_29",
+      "split": "development",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "original": {
+        "id": "AIMS_2009_4_29",
+        "split": "development",
+        "input_sha256": "16d82cffb6470050e818a4b16a55053ecb8a3691e8826553ad194dfc2f3e1612",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "prompt_sha256": "b24fade481b43b6e7376e5d7e011507b0c527c8866b2d8718966649461fe1cf4",
+        "tokens": 87,
+        "logits": [
+          20.811565399169922,
+          23.811635971069336,
+          18.076480865478516,
+          21.469181060791016
+        ],
+        "observed_input_sha256": "16d82cffb6470050e818a4b16a55053ecb8a3691e8826553ad194dfc2f3e1612",
+        "native_call": 481,
+        "elapsed_ms": 44.529834000059054,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_sha256": "16d82cffb6470050e818a4b16a55053ecb8a3691e8826553ad194dfc2f3e1612",
+        "prompt_sha256": "b24fade481b43b6e7376e5d7e011507b0c527c8866b2d8718966649461fe1cf4",
+        "tokens": 87
+      },
+      "independent": {
+        "logits": [
+          20.811565399169922,
+          23.811635971069336,
+          18.076480865478516,
+          21.469181060791016
+        ],
+        "tokens": 87,
+        "observed_input_sha256": "16d82cffb6470050e818a4b16a55053ecb8a3691e8826553ad194dfc2f3e1612",
+        "native_call": 1,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 157.59212500051945
+      },
+      "attempted_native_calls": 1,
+      "observed_native_calls": 1
+    },
+    {
+      "id": "AIMS_2009_4_29",
+      "split": "development",
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "original": {
+        "id": "AIMS_2009_4_29",
+        "split": "development",
+        "input_sha256": "285d0e1c2dec7358387412ba8cfc2f6ff1e5254bddd0a952ba242dc812dc717c",
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "prompt_sha256": "b2e22cad353644bc7f00ebb9ff14819e243ecca68a08651ed6912c8bf886e28d",
+        "tokens": 87,
+        "logits": [
+          20.962905883789062,
+          23.752099990844727,
+          22.345022201538086,
+          18.469451904296875
+        ],
+        "observed_input_sha256": "285d0e1c2dec7358387412ba8cfc2f6ff1e5254bddd0a952ba242dc812dc717c",
+        "native_call": 482,
+        "elapsed_ms": 41.35854200012545,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "input_sha256": "285d0e1c2dec7358387412ba8cfc2f6ff1e5254bddd0a952ba242dc812dc717c",
+        "prompt_sha256": "b2e22cad353644bc7f00ebb9ff14819e243ecca68a08651ed6912c8bf886e28d",
+        "tokens": 87
+      },
+      "independent": {
+        "logits": [
+          20.962905883789062,
+          23.752099990844727,
+          22.345022201538086,
+          18.469451904296875
+        ],
+        "tokens": 87,
+        "observed_input_sha256": "285d0e1c2dec7358387412ba8cfc2f6ff1e5254bddd0a952ba242dc812dc717c",
+        "native_call": 2,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 41.4625410003282
+      },
+      "attempted_native_calls": 2,
+      "observed_native_calls": 2
+    },
+    {
+      "id": "AKDE&ED_2008_8_44",
+      "split": "development",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "original": {
+        "id": "AKDE&ED_2008_8_44",
+        "split": "development",
+        "input_sha256": "8b098638134729816e0a01a56ff019536fb140f13573961147081fc248a9c64e",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "prompt_sha256": "10f5e8948f8264f294e44edf67dade974cf638b55205216f47aa4729c4f9cd57",
+        "tokens": 55,
+        "logits": [
+          19.97049331665039,
+          19.830198287963867,
+          20.203399658203125,
+          20.160982131958008
+        ],
+        "observed_input_sha256": "8b098638134729816e0a01a56ff019536fb140f13573961147081fc248a9c64e",
+        "native_call": 817,
+        "elapsed_ms": 36.62250000070344,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_sha256": "8b098638134729816e0a01a56ff019536fb140f13573961147081fc248a9c64e",
+        "prompt_sha256": "10f5e8948f8264f294e44edf67dade974cf638b55205216f47aa4729c4f9cd57",
+        "tokens": 55
+      },
+      "independent": {
+        "logits": [
+          19.97049331665039,
+          19.830198287963867,
+          20.203399658203125,
+          20.160982131958008
+        ],
+        "tokens": 55,
+        "observed_input_sha256": "8b098638134729816e0a01a56ff019536fb140f13573961147081fc248a9c64e",
+        "native_call": 3,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 34.735041999738314
+      },
+      "attempted_native_calls": 3,
+      "observed_native_calls": 3
+    },
+    {
+      "id": "AKDE&ED_2008_8_44",
+      "split": "development",
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "original": {
+        "id": "AKDE&ED_2008_8_44",
+        "split": "development",
+        "input_sha256": "6042bc1bb0d94eadaea7db53ed94d8dc77e48d16a2c2a719e489dfb26232fe5d",
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "prompt_sha256": "a79d44fbb20423badb1f34891690ae68900d4c7f0ace3ec11a13dce558938d73",
+        "tokens": 55,
+        "logits": [
+          19.996580123901367,
+          20.068878173828125,
+          21.243637084960938,
+          19.1370849609375
+        ],
+        "observed_input_sha256": "6042bc1bb0d94eadaea7db53ed94d8dc77e48d16a2c2a719e489dfb26232fe5d",
+        "native_call": 818,
+        "elapsed_ms": 31.282915999327088,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "input_sha256": "6042bc1bb0d94eadaea7db53ed94d8dc77e48d16a2c2a719e489dfb26232fe5d",
+        "prompt_sha256": "a79d44fbb20423badb1f34891690ae68900d4c7f0ace3ec11a13dce558938d73",
+        "tokens": 55
+      },
+      "independent": {
+        "logits": [
+          19.996580123901367,
+          20.068878173828125,
+          21.243637084960938,
+          19.1370849609375
+        ],
+        "tokens": 55,
+        "observed_input_sha256": "6042bc1bb0d94eadaea7db53ed94d8dc77e48d16a2c2a719e489dfb26232fe5d",
+        "native_call": 4,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 30.288500000096974
+      },
+      "attempted_native_calls": 4,
+      "observed_native_calls": 4
+    },
+    {
+      "id": "ACTAAP_2010_7_12",
+      "split": "test",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "original": {
+        "id": "ACTAAP_2010_7_12",
+        "split": "test",
+        "input_sha256": "e94efdf059c99b1cc7b4955bdcb200ad22f3ca246f3cf40e1adcf33850c2e1e8",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "prompt_sha256": "5b1de38923bc0f12ad1ab70fea62e5cc1d29945c091d4f308798e34756579e96",
+        "tokens": 116,
+        "logits": [
+          18.72498321533203,
+          21.87965965270996,
+          21.769357681274414,
+          21.94775390625
+        ],
+        "observed_input_sha256": "e94efdf059c99b1cc7b4955bdcb200ad22f3ca246f3cf40e1adcf33850c2e1e8",
+        "native_call": 5545,
+        "elapsed_ms": 115.97154100036278,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_sha256": "e94efdf059c99b1cc7b4955bdcb200ad22f3ca246f3cf40e1adcf33850c2e1e8",
+        "prompt_sha256": "5b1de38923bc0f12ad1ab70fea62e5cc1d29945c091d4f308798e34756579e96",
+        "tokens": 116
+      },
+      "independent": {
+        "logits": [
+          18.72498321533203,
+          21.87965965270996,
+          21.769357681274414,
+          21.94775390625
+        ],
+        "tokens": 116,
+        "observed_input_sha256": "e94efdf059c99b1cc7b4955bdcb200ad22f3ca246f3cf40e1adcf33850c2e1e8",
+        "native_call": 5,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 47.58525000033842
+      },
+      "attempted_native_calls": 5,
+      "observed_native_calls": 5
+    },
+    {
+      "id": "ACTAAP_2010_7_12",
+      "split": "test",
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "original": {
+        "id": "ACTAAP_2010_7_12",
+        "split": "test",
+        "input_sha256": "905a9f52091b7245c95f51fd182d10b67cf970691ad33a738a67c0de970df263",
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "prompt_sha256": "17784097a054fe9dbaf571b96a348e8ce009ac50e4ee0f1ac75f507f8bc3889b",
+        "tokens": 116,
+        "logits": [
+          19.07207679748535,
+          22.76815414428711,
+          23.348785400390625,
+          20.311481475830078
+        ],
+        "observed_input_sha256": "905a9f52091b7245c95f51fd182d10b67cf970691ad33a738a67c0de970df263",
+        "native_call": 5546,
+        "elapsed_ms": 60.19533400012733,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "input_sha256": "905a9f52091b7245c95f51fd182d10b67cf970691ad33a738a67c0de970df263",
+        "prompt_sha256": "17784097a054fe9dbaf571b96a348e8ce009ac50e4ee0f1ac75f507f8bc3889b",
+        "tokens": 116
+      },
+      "independent": {
+        "logits": [
+          19.07207679748535,
+          22.76815414428711,
+          23.348785400390625,
+          20.311481475830078
+        ],
+        "tokens": 116,
+        "observed_input_sha256": "905a9f52091b7245c95f51fd182d10b67cf970691ad33a738a67c0de970df263",
+        "native_call": 6,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 44.88329200012231
+      },
+      "attempted_native_calls": 6,
+      "observed_native_calls": 6
+    },
+    {
+      "id": "AIMS_2009_4_5",
+      "split": "test",
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "original": {
+        "id": "AIMS_2009_4_5",
+        "split": "test",
+        "input_sha256": "49ebe78cb52f55cdd21f768dec6d1477133cd6a2438cd7c2f8efcc407292e8fc",
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "prompt_sha256": "955cba461e8b19efb4caca4c3c7d5a9823dd4196951a835ca19335f63ea9d4d0",
+        "tokens": 58,
+        "logits": [
+          21.56922149658203,
+          20.206735610961914,
+          22.386594772338867,
+          22.990705490112305
+        ],
+        "observed_input_sha256": "49ebe78cb52f55cdd21f768dec6d1477133cd6a2438cd7c2f8efcc407292e8fc",
+        "native_call": 5233,
+        "elapsed_ms": 59.287290999236575,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "input_sha256": "49ebe78cb52f55cdd21f768dec6d1477133cd6a2438cd7c2f8efcc407292e8fc",
+        "prompt_sha256": "955cba461e8b19efb4caca4c3c7d5a9823dd4196951a835ca19335f63ea9d4d0",
+        "tokens": 58
+      },
+      "independent": {
+        "logits": [
+          21.56922149658203,
+          20.206735610961914,
+          22.386594772338867,
+          22.990705490112305
+        ],
+        "tokens": 58,
+        "observed_input_sha256": "49ebe78cb52f55cdd21f768dec6d1477133cd6a2438cd7c2f8efcc407292e8fc",
+        "native_call": 7,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 37.88916700068512
+      },
+      "attempted_native_calls": 7,
+      "observed_native_calls": 7
+    },
+    {
+      "id": "AIMS_2009_4_5",
+      "split": "test",
+      "order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "original": {
+        "id": "AIMS_2009_4_5",
+        "split": "test",
+        "input_sha256": "2d026921501e99ccc3e286f68ff941de14bc2d1022a3e4a670ddb6c07d4046ed",
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "prompt_sha256": "20e4531ab060dc15c90d548aa100f7dd202405f4a2ec40596a305d589c7056a3",
+        "tokens": 58,
+        "logits": [
+          21.402706146240234,
+          20.220993041992188,
+          23.499942779541016,
+          21.768503189086914
+        ],
+        "observed_input_sha256": "2d026921501e99ccc3e286f68ff941de14bc2d1022a3e4a670ddb6c07d4046ed",
+        "native_call": 5234,
+        "elapsed_ms": 55.22900000050868,
+        "model_artifacts_sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "runtime": "float32 MPS/eager; singleton all-one mask; no cache",
+        "status": "ok"
+      },
+      "status": "passed",
+      "request": {
+        "order": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "input_sha256": "2d026921501e99ccc3e286f68ff941de14bc2d1022a3e4a670ddb6c07d4046ed",
+        "prompt_sha256": "20e4531ab060dc15c90d548aa100f7dd202405f4a2ec40596a305d589c7056a3",
+        "tokens": 58
+      },
+      "independent": {
+        "logits": [
+          21.402706146240234,
+          20.220993041992188,
+          23.499942779541016,
+          21.768503189086914
+        ],
+        "tokens": 58,
+        "observed_input_sha256": "2d026921501e99ccc3e286f68ff941de14bc2d1022a3e4a670ddb6c07d4046ed",
+        "native_call": 8,
+        "runtime_manifest_sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+        "elapsed_ms": 30.276417000095535
+      },
+      "attempted_native_calls": 8,
+      "observed_native_calls": 8
+    }
+  ]
+}

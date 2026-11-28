@@ -34,3 +34,7 @@ Loading names the resource. Error says “Saved results could not be loaded” a
 ## Verification and publication
 
 Build only from complete, hash-bound independent analysis and native receipt/recheck proofs with frozen inputs unchanged. No future-looking result numbers or repaired-case substitution. Audit with current UI / integrated Unslop / Clean Slop / Humanizer and the npx UI Skills accessibility/motion guides. Review each page section and every application component in the native browser, save desktop/tablet/phone and enlarged-text screenshots, run whole-document axe with incompletes retained, and collect official mobile/desktop PSI. Public scope is individually reviewed; private papers/source clones/QA/outreach remain local. Site footer credits assisted work.
+
+## Presentation adjustment after first native review
+
+The initial hash-ranked opening question was a long ethanol passage. The application opens Mercury_7082758 (a short actual disagreement) for readability after results; all240 questions and the complete prespecified160-question primary remain unchanged. This is a demonstration choice, not an evaluation selection. Short questions become the visible case heading, while long question text remains fully available as prose. Native source-editor review also found and fixed its missing viewport size; initial automated source-state passes are superseded by the corrected visual/native checks.

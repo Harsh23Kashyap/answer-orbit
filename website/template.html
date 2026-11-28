@@ -1,33 +1,521 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Answer Orbit | Follow an answer through 24 orders</title>
-<meta name="description" content="A choice-order research workbench: trace original answer identities, inspect saved local-model measurements and compare seven fixed controls with worst-order aggregation.">
-<meta name="theme-color" content="#f3f6f6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23213840'/%3E%3Cellipse cx='20' cy='20' rx='15' ry='7' transform='rotate(-35 20 20)' fill='none' stroke='%23cbdadd' stroke-width='2'/%3E%3Ccircle cx='28' cy='14' r='4' fill='%23d8b4a7'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
-<style id="ui-page-styles">/* PAGE_STYLES */</style>
-</head>
-<body>
-<a class="skip" href="#case-heading">Skip to the question</a>
-<main id="ui-content">
-<header class="header wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="16" ry="7" transform="rotate(-35 20 20)"/><circle cx="28" cy="14" r="4"/></svg>Answer Orbit</a><nav aria-label="Sections"><a href="#workbench">Workbench</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#sources">Sources</a></nav><div class="tools"><button id="motion" aria-pressed="false">Motion on</button><button id="theme" aria-pressed="false">Dark theme</button></div></header>
-<section class="hero wrap" id="top" aria-labelledby="page-title"><div class="hero-copy"><p class="eyebrow">A question has four choices. Its answer has an identity.</p><h1 id="page-title">Move the choices.<br>Follow the answer.</h1><p class="lede">One local model, 24 answer orders. See when a position change becomes an answer change, and whether aggregation helps.</p><a class="primary link-button" href="#workbench">Explore the saved experiment</a><p class="small">A research extension inspired by Huan Zhang and collaborators’ work on benchmark contamination. Model training exposure is unknown.</p></div><div class="hero-figure"><!-- HERO_SVG --><div class="figure-caption"><span>Choice identities stay fixed. Positions move.</span><button id="hero-replay">Replay the mapping</button></div></div></section>
-<section class="study-line wrap" aria-label="Study scope"><span><strong>240</strong> prepared questions</span><span><strong>24</strong> orders per question</span><span><strong>7</strong> fixed controls</span><span><strong>5,760</strong> source forwards</span></section>
-<div class="load-state wrap" id="load-state" role="status">Loading independently checked saved results…</div><div class="wrap" id="load-error" hidden><p>Saved results could not be loaded.</p><button id="retry">Retry loading</button></div>
-<section class="wrap section" id="workbench" aria-labelledby="workbench-heading"><div class="section-heading"><div><p class="eyebrow">The order lab</p><h2 id="workbench-heading">Keep the answer in view.</h2></div><p>Follow a choice by its original number. A–D are its changing positions, not its identity.</p></div>
-<div class="picker"><label>Find a question<input id="search" type="search" placeholder="Search question text or source ID"></label><label>Split<select id="split"><option value="test">Held-out test</option><option value="development">Development</option><option value="all">Both splits</option></select></label><label>Show<select id="queue"><option value="all">All questions</option><option value="unstable">Answer changes with order</option><option value="different">Proposed and mean disagree</option><option value="fixed">Same answer in every order</option></select></label><button id="clear">Clear filters</button></div>
-<p id="case-count" role="status"></p><div id="empty" hidden><h3>No questions match</h3><p>Try another phrase or clear the filters.</p></div><div id="case-panel" aria-busy="false"><div class="case-nav"><label>Selected question<select id="case-select"></select></label><button id="previous-case">Previous question</button><button id="next-case">Next question</button><button id="download-case">Download this case</button></div>
-<article class="instrument" aria-labelledby="case-heading"><div class="question-head"><p id="case-meta"></p><h3 id="case-heading" tabindex="-1">Choose a question</h3><p id="case-question"></p></div><div class="order-controls"><button id="previous-order" aria-label="Previous answer order">Previous order</button><button id="play" aria-pressed="false">Play 24 orders</button><button id="reset-order">Reset order</button><button id="next-order" aria-label="Next answer order">Next order</button><label>Order <output id="order-number">1 / 24</output><input id="order-slider" type="range" min="0" max="23" value="0"></label></div>
-<div class="position-labels" aria-hidden="true"><span>Original choice identity</span><span>Current position and restricted-choice probability</span></div><div id="choice-tracks" class="choice-tracks"></div><p class="small instrument-note">The highlighted answer is the top choice for this saved order. These four-way normalized scores are not calibrated correctness probabilities.</p><div class="answer-strip"><span id="current-answer"></span><span id="gold-answer"></span><span id="aggregate-answer"></span></div>
-<div class="order-grid" id="order-grid" role="group" aria-label="Choose one of the 24 saved orders"></div><details><summary>Raw native receipt and all method scores</summary><div class="raw-wrap"><pre id="raw" tabindex="0" role="region" aria-label="Saved native measurement"></pre></div><div id="method-case-table"></div></details></article>
-<div class="case-foot"><div><h3>How often does the answer stay the same?</h3><div id="case-consistency"></div></div><div><h3>Where does its probability move?</h3><div id="case-plot"></div><p class="small">All 24 orders. Original choice identities share a fixed 0–100% axis.</p></div></div></div></section>
-<section class="section results" id="results" aria-labelledby="results-heading"><div class="wrap"><div class="section-heading"><div><p class="eyebrow">The prespecified comparison</p><h2 id="results-heading">Does the worst order help?</h2></div><p id="primary-copy">Read the held-out result after validation.</p></div><div class="primary-result"><strong id="gain">—</strong><div><p id="primary-status"></p><p id="interval"></p><p class="small">Target: at least +5 percentage points over the best of all seven controls, with a positive lower 95% paired bootstrap bound.</p></div></div><div class="result-columns"><div><h3>Held-out answer accuracy</h3><div id="method-chart"></div><details><summary>All eight method counts and budgets</summary><div id="method-table"></div></details></div><div><h3>Accuracy has a call budget.</h3><div id="cost-plot"></div><p class="small">One, four or 24 forward calls per question. All methods reuse the same acquired bank; this chart is not a separately timed deployment comparison.</p></div></div><div class="result-columns"><div><h3>Same correctness, different answers</h3><div id="agreement"></div><p class="small">Each of 160 test questions contributes all 276 unordered pairs of answer orders. Agreement includes both being wrong; exact answer agreement compares original choice identities.</p></div><div><h3>Original order → worst-order rule</h3><div id="transition"></div><p class="small">Four correctness transitions, counted once per held-out question.</p></div></div></div></section>
-<section class="wrap section" id="applications" aria-labelledby="applications-heading"><div class="section-heading"><div><p class="eyebrow">Use the idea</p><h2 id="applications-heading">A small evaluation toolkit.</h2></div><p>Two local exercises explain and reuse the mapping. They are separate from the measured experiment.</p></div><div class="application-columns"><div><h3>Equal accuracy can hide a swap.</h3><p>Fictional example: two systems each answer one of two questions correctly. Change which question each gets right.</p><button id="swap-toy" aria-pressed="false">Swap the second system’s answers</button><div id="toy"></div><p class="small">Authored illustration. It contains no model measurements.</p></div><form id="pack-form"><h3>Make a four-choice permutation pack</h3><p class="small">Your text stays in this browser. Exporting preserves original choice identities; no model is called and meaning is not certified.</p><label>Question<textarea id="pack-question" rows="2" required>Which named shape has three sides?</textarea></label><div class="pack-choices"><label>Choice 1<input id="pack-0" value="circle" required></label><label>Choice 2<input id="pack-1" value="triangle" required></label><label>Choice 3<input id="pack-2" value="square" required></label><label>Choice 4<input id="pack-3" value="pentagon" required></label></div><button type="submit">Build 24 orders</button><button id="pack-download" type="button" disabled>Download mapping pack</button><p id="pack-status" role="status"></p><div id="pack-preview"></div></form></div></section>
-<section class="wrap section" id="sources" aria-labelledby="sources-heading"><div class="section-heading"><div><p class="eyebrow">What was reproduced, what was extended</p><h2 id="sources-heading">Open the evidence.</h2></div><a href="https://github.com/Harsh23Kashyap/answer-orbit">Code, protocol and saved results</a></div><div class="source-details"><details><summary>Published reproduction: fidelity and resistance</summary><p>The three published Llama-3.1-8B binary correctness vectors contain 1,172 entries each. An independent scalar recount reproduces 1,114/1,172 fidelity matches (95.0512%) and 1,046/1,172 resistance matches (89.2491%). These are published example outcomes; this local model study introduces no contamination intervention.</p><div id="published-table"></div><p>Author code was read, not executed or redistributed. The unlicensed source arrays remain local; their acquired hashes and recounted totals are documented.</p></details><details><summary>Prospective experiment and independent validation</summary><p>80 development questions and 160 official-test questions were selected by source-ID hash before any ARC inference. The structural/reference filter conservatively removes position-dependent wording, duplicates, ambiguous choices and invalid token boundaries. It cannot prove unrestricted natural-language equivalence.</p><p>Qwen2.5-0.5B-Instruct uses pinned local artifacts, float32 MPS, eager singleton forwards, all-one masks and no cache. Four next-token logits are normalized, then mapped to original choice identities. The proposed rule maximizes each identity’s minimum log-probability margin across all 24 orders.</p><p>Seven fixed controls include original, four-cycle mean, full probability mean, geometric mean, plurality, mean margin and median log probability. A paired 2,000-draw bootstrap reselects the best control inside every draw. No development fitting or later method search changes this primary.</p><p id="validation-note"></p><p>Eight fixed orders are independently rerun. All 5,760 original receipts, all source/token identities, all 24-order aggregates and all bootstrap draws receive separate checks. Eight native repeats do not prove repeated execution of every aggregate.</p></details><details><summary>Limits, reading coverage and sources</summary><p>The base model’s ARC exposure is unknown. These results establish neither clean weights nor contamination resistance. They concern a finite selected ARC subset and a different model/runtime from the authors’ training study. Restricted-choice scores differ from free generation.</p><p>Full reading covered the central arXiv 2503.16402v1 (23 pages), supporting arXiv 2510.02386v2 (42 pages), and eight selected assessment artifact files. Selected figures were visually inspected; the rest were read through text/captions. Neither full artifact coverage nor independent proof certification is claimed.</p><ul><li><a href="https://arxiv.org/abs/2503.16402v1">The Emperor’s New Clothes in Benchmarking?</a></li><li><a href="https://arxiv.org/abs/2510.02386v2">On the Fragility of Benchmark Contamination Detection in Reasoning Models</a></li><li><a href="https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453">Pinned ARC source, CC BY-SA 4.0</a></li><li><a href="https://github.com/Harsh23Kashyap/answer-orbit/blob/main/DATA-LICENSE.md">Dataset attribution and changes</a></li></ul></details><details><summary>Reproduce the experiment and view-quality limits</summary><p>Use the exact protocol, source/model revisions, runtime manifest, prospective freeze and independent validators in the repository. Raw local source/parquet files and model weights are acquired separately. The website replays saved results; editable page copies do not alter them.</p><p id="quality-note">Quality checks and their limits are recorded with dated evidence in the repository. Automated accessibility checks do not establish a native spoken screen-reader pass.</p></details></div></section>
-<footer class="wrap"><p>Built by Harsh Kashyap with Codex assistance. Independent study; no affiliation or endorsement implied.</p><p>ARC question text and derived order packs: AI2, CC BY-SA 4.0. Original code: MIT. Saved numeric measurements are labeled throughout.</p></footer>
-</main>
-<!-- EDITOR -->
-<script type="module" src="app.mjs"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Answer Orbit | Follow an answer through 24 orders</title>
+    <meta
+      name="description"
+      content="A choice-order research workbench: trace original answer identities, inspect saved local-model measurements and compare seven fixed controls with worst-order aggregation."
+    />
+    <meta name="theme-color" content="#f3f6f6" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23213840'/%3E%3Cellipse cx='20' cy='20' rx='15' ry='7' transform='rotate(-35 20 20)' fill='none' stroke='%23cbdadd' stroke-width='2'/%3E%3Ccircle cx='28' cy='14' r='4' fill='%23d8b4a7'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="fonts/public-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/syne.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      /* PAGE_STYLES */
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#case-heading">Skip to the question</a>
+    <main id="ui-content">
+      <header class="header wrap">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="16"
+              ry="7"
+              transform="rotate(-35 20 20)"
+            />
+            <circle cx="28" cy="14" r="4" /></svg
+          >Answer Orbit</a
+        >
+        <nav aria-label="Sections">
+          <a href="#workbench">Workbench</a><a href="#results">Results</a
+          ><a href="#applications">Applications</a
+          ><a href="#sources">Sources</a>
+        </nav>
+        <div class="tools">
+          <button id="motion" aria-pressed="false">Motion on</button
+          ><button id="theme" aria-pressed="false">Dark theme</button>
+        </div>
+      </header>
+      <section class="hero wrap" id="top" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            A question has four choices. Its answer has an identity.
+          </p>
+          <h1 id="page-title">Move the choices.<br />Follow the answer.</h1>
+          <p class="lede">
+            One local model, 24 answer orders. See when a position change
+            becomes an answer change, and whether aggregation helps.
+          </p>
+          <a class="primary link-button" href="#workbench"
+            >Explore the saved experiment</a
+          >
+          <p class="small">
+            A research extension inspired by Huan Zhang and collaborators’ work
+            on benchmark contamination. Model training exposure is unknown.
+          </p>
+        </div>
+        <div class="hero-figure">
+          <!-- HERO_SVG -->
+          <div class="figure-caption">
+            <span>Choice identities stay fixed. Positions move.</span
+            ><button id="hero-replay">Replay the mapping</button>
+          </div>
+        </div>
+      </section>
+      <section class="study-line wrap" aria-label="Study scope">
+        <span><strong>240</strong> prepared questions</span
+        ><span><strong>24</strong> orders per question</span
+        ><span><strong>7</strong> fixed controls</span
+        ><span><strong>5,760</strong> source forwards</span>
+      </section>
+      <div class="load-state wrap" id="load-state" role="status">
+        Loading independently checked saved results…
+      </div>
+      <div class="wrap" id="load-error" hidden>
+        <p>Saved results could not be loaded.</p>
+        <button id="retry">Retry loading</button>
+      </div>
+      <section
+        class="wrap section"
+        id="workbench"
+        aria-labelledby="workbench-heading"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The order lab</p>
+            <h2 id="workbench-heading">Keep the answer in view.</h2>
+          </div>
+          <p>
+            Follow a choice by its original number. A–D are its changing
+            positions, not its identity.
+          </p>
+        </div>
+        <div class="picker">
+          <label
+            >Find a question<input
+              id="search"
+              type="search"
+              placeholder="Search question text or source ID" /></label
+          ><label
+            >Split<select id="split">
+              <option value="test">Held-out test</option>
+              <option value="development">Development</option>
+              <option value="all">Both splits</option>
+            </select></label
+          ><label
+            >Show<select id="queue">
+              <option value="all">All questions</option>
+              <option value="unstable">Answer changes with order</option>
+              <option value="different">Proposed and mean disagree</option>
+              <option value="fixed">Same answer in every order</option>
+            </select></label
+          ><button id="clear">Clear filters</button>
+        </div>
+        <p id="case-count" role="status"></p>
+        <p class="small">
+          The opening example was chosen after the run for a readable
+          disagreement. Every selected question remains in the aggregate
+          results.
+        </p>
+        <div id="empty" hidden>
+          <h3>No questions match</h3>
+          <p>Try another phrase or clear the filters.</p>
+        </div>
+        <div id="case-panel" aria-busy="false">
+          <div class="case-nav">
+            <label>Selected question<select id="case-select"></select></label
+            ><button id="previous-case">Previous question</button
+            ><button id="next-case">Next question</button
+            ><button id="download-case">Download this case</button>
+          </div>
+          <article class="instrument" aria-labelledby="case-heading">
+            <div class="question-head">
+              <p id="case-meta"></p>
+              <h3 id="case-heading" tabindex="-1">Choose a question</h3>
+              <p id="case-question"></p>
+            </div>
+            <div class="order-controls">
+              <button id="previous-order" aria-label="Previous order">
+                Previous order</button
+              ><button id="play" aria-pressed="false">Play 24 orders</button
+              ><button id="reset-order">Reset order</button
+              ><button id="next-order" aria-label="Next order">
+                Next order</button
+              ><label
+                >Order <output id="order-number">1 / 24</output
+                ><input
+                  id="order-slider"
+                  aria-label="Saved answer order"
+                  type="range"
+                  min="0"
+                  max="23"
+                  value="0"
+              /></label>
+            </div>
+            <div class="position-labels" aria-hidden="true">
+              <span>Original choice identity</span
+              ><span>Current position and restricted-choice probability</span>
+            </div>
+            <div id="choice-tracks" class="choice-tracks"></div>
+            <p class="small instrument-note">
+              The highlighted answer is the top choice for this saved order.
+              These four-way normalized scores are not calibrated correctness
+              probabilities.
+            </p>
+            <div class="answer-strip">
+              <span id="current-answer"></span><span id="gold-answer"></span
+              ><span id="aggregate-answer"></span>
+            </div>
+            <div
+              class="order-grid"
+              id="order-grid"
+              role="group"
+              aria-label="Choose one of the 24 saved orders"
+            ></div>
+            <details>
+              <summary>Raw native receipt and all method scores</summary>
+              <div class="raw-wrap">
+                <pre
+                  id="raw"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Saved native measurement"
+                ></pre>
+              </div>
+              <div id="method-case-table"></div>
+            </details>
+          </article>
+          <div class="case-foot">
+            <div>
+              <h3>How often does the answer stay the same?</h3>
+              <div id="case-consistency"></div>
+            </div>
+            <div>
+              <h3>Where does its probability move?</h3>
+              <div id="case-plot"></div>
+              <p class="small">
+                All 24 orders. Original choice identities share a fixed 0–100%
+                axis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section results"
+        id="results"
+        aria-labelledby="results-heading"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The prespecified comparison</p>
+              <h2 id="results-heading">Does the worst order help?</h2>
+            </div>
+            <p id="primary-copy">Read the held-out result after validation.</p>
+          </div>
+          <div class="primary-result">
+            <strong id="gain">—</strong>
+            <div>
+              <p id="primary-status"></p>
+              <p id="interval"></p>
+              <p class="small">
+                Target: at least +5 percentage points over the best of all seven
+                controls, with a positive lower 95% paired bootstrap bound.
+              </p>
+            </div>
+          </div>
+          <div class="result-columns">
+            <div>
+              <h3>Held-out answer accuracy</h3>
+              <div id="method-chart"></div>
+              <details>
+                <summary>All eight method counts and budgets</summary>
+                <div id="method-table"></div>
+              </details>
+            </div>
+            <div>
+              <h3>Accuracy has a call budget.</h3>
+              <div id="cost-plot"></div>
+              <p class="small">
+                One, four or 24 forward calls per question. All methods reuse
+                the same acquired bank; coincident points share a budget and
+                accuracy. This chart is not a separately timed deployment
+                comparison.
+              </p>
+            </div>
+          </div>
+          <div class="result-columns">
+            <div>
+              <h3>Same correctness, different answers</h3>
+              <div id="agreement"></div>
+              <p class="small">
+                Each of 160 test questions contributes all 276 unordered pairs
+                of answer orders. Agreement includes both being wrong; exact
+                answer agreement compares original choice identities.
+              </p>
+            </div>
+            <div>
+              <h3>Original order → worst-order rule</h3>
+              <div id="transition"></div>
+              <p class="small">
+                Four correctness transitions, counted once per held-out
+                question.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap section"
+        id="applications"
+        aria-labelledby="applications-heading"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Use the idea</p>
+            <h2 id="applications-heading">A small evaluation toolkit.</h2>
+          </div>
+          <p>
+            Two local exercises explain and reuse the mapping. They are separate
+            from the measured experiment.
+          </p>
+        </div>
+        <div class="application-columns">
+          <div>
+            <h3>Equal accuracy can hide a swap.</h3>
+            <p>
+              Fictional example: two systems each answer one of two questions
+              correctly. Change which question each gets right.
+            </p>
+            <button id="swap-toy" aria-pressed="false">
+              Swap the second system’s answers
+            </button>
+            <div id="toy"></div>
+            <p class="small">
+              Authored illustration. It contains no model measurements.
+            </p>
+          </div>
+          <form id="pack-form">
+            <h3>Make a four-choice permutation pack</h3>
+            <p class="small">
+              Your text stays in this browser. Exporting preserves original
+              choice identities; no model is called and meaning is not
+              certified.
+            </p>
+            <label
+              >Question<textarea
+                id="pack-question"
+                aria-describedby="pack-status"
+                rows="2"
+                required
+              >
+Which named shape has three sides?</textarea
+              >
+            </label>
+            <div class="pack-choices">
+              <label
+                >Choice 1<input
+                  id="pack-0"
+                  aria-describedby="pack-status"
+                  value="circle"
+                  required /></label
+              ><label
+                >Choice 2<input
+                  id="pack-1"
+                  aria-describedby="pack-status"
+                  value="triangle"
+                  required /></label
+              ><label
+                >Choice 3<input
+                  id="pack-2"
+                  aria-describedby="pack-status"
+                  value="square"
+                  required /></label
+              ><label
+                >Choice 4<input
+                  id="pack-3"
+                  aria-describedby="pack-status"
+                  value="pentagon"
+                  required
+              /></label>
+            </div>
+            <button type="submit">Build 24 orders</button
+            ><button id="pack-download" type="button" disabled>
+              Download mapping pack
+            </button>
+            <p id="pack-status" role="status"></p>
+            <div id="pack-preview"></div>
+          </form>
+        </div>
+      </section>
+      <section
+        class="wrap section"
+        id="sources"
+        aria-labelledby="sources-heading"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What was reproduced, what was extended</p>
+            <h2 id="sources-heading">Open the evidence.</h2>
+          </div>
+          <a href="https://github.com/Harsh23Kashyap/answer-orbit"
+            >Code, protocol and saved results</a
+          >
+        </div>
+        <p class="figure-links">
+          Figures for download:
+          <a href="figures/answer-accuracy.svg">all method accuracies</a>,
+          <a href="figures/primary-comparison.svg">primary interval</a>,
+          <a href="figures/identity-agreement.svg">answer agreement</a>,
+          <a href="figures/published-transitions.svg">published reproduction</a
+          >. Each is a standalone SVG; PNG copies are in the repository.
+        </p>
+        <div class="source-details">
+          <details>
+            <summary>Published reproduction: fidelity and resistance</summary>
+            <p>
+              The three published Llama-3.1-8B binary correctness vectors
+              contain 1,172 entries each. An independent scalar recount
+              reproduces 1,114/1,172 fidelity matches (95.0512%) and 1,046/1,172
+              resistance matches (89.2491%). These are published example
+              outcomes; this local model study introduces no contamination
+              intervention.
+            </p>
+            <div id="published-table"></div>
+            <p>
+              Author code was read, not executed or redistributed. The
+              unlicensed source arrays remain local; their acquired hashes and
+              recounted totals are documented.
+            </p>
+          </details>
+          <details>
+            <summary>Prospective experiment and independent validation</summary>
+            <p>
+              80 development questions and 160 official-test questions were
+              selected by source-ID hash before any ARC inference. The
+              structural/reference filter conservatively removes
+              position-dependent wording, duplicates, ambiguous choices and
+              invalid token boundaries. It cannot prove unrestricted
+              natural-language equivalence.
+            </p>
+            <p>
+              Qwen2.5-0.5B-Instruct uses pinned local artifacts, float32 MPS,
+              eager singleton forwards, all-one masks and no cache. Four
+              next-token logits are normalized, then mapped to original choice
+              identities. The proposed rule maximizes each identity’s minimum
+              log-probability margin across all 24 orders.
+            </p>
+            <p>
+              Seven fixed controls include original, four-cycle mean, full
+              probability mean, geometric mean, plurality, mean margin and
+              median log probability. A paired 2,000-draw bootstrap reselects
+              the best control inside every draw. No development fitting or
+              later method search changes this primary.
+            </p>
+            <p id="validation-note"></p>
+            <p>
+              Eight fixed orders are independently rerun. All 5,760 original
+              receipts, all source/token identities, all 24-order aggregates and
+              all bootstrap draws receive separate checks. Eight native repeats
+              do not prove repeated execution of every aggregate.
+            </p>
+          </details>
+          <details>
+            <summary>Limits, reading coverage and sources</summary>
+            <p>
+              The base model’s ARC exposure is unknown. These results establish
+              neither clean weights nor contamination resistance. They concern a
+              finite selected ARC subset and a different model/runtime from the
+              authors’ training study. Restricted-choice scores differ from free
+              generation.
+            </p>
+            <p>
+              Full reading covered the central arXiv 2503.16402v1 (23 pages),
+              supporting arXiv 2510.02386v2 (42 pages), and eight selected
+              assessment artifact files. Selected figures were visually
+              inspected; the rest were read through text/captions. Neither full
+              artifact coverage nor independent proof certification is claimed.
+            </p>
+            <ul>
+              <li>
+                <a href="https://arxiv.org/abs/2503.16402v1"
+                  >The Emperor’s New Clothes in Benchmarking?</a
+                >
+              </li>
+              <li>
+                <a href="https://arxiv.org/abs/2510.02386v2"
+                  >On the Fragility of Benchmark Contamination Detection in
+                  Reasoning Models</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453"
+                  >Pinned ARC source, CC BY-SA 4.0</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Harsh23Kashyap/answer-orbit/blob/main/DATA-LICENSE.md"
+                  >Dataset attribution and changes</a
+                >
+              </li>
+            </ul>
+          </details>
+          <details>
+            <summary>Reproduce the experiment and view-quality limits</summary>
+            <p>
+              Use the exact protocol, source/model revisions, runtime manifest,
+              prospective freeze and independent validators in the repository.
+              Raw local source/parquet files and model weights are acquired
+              separately. The website replays saved results; editable page
+              copies do not alter them.
+            </p>
+            <p id="quality-note">
+              Quality checks and their limits are recorded with dated evidence
+              in the repository. Automated accessibility checks do not establish
+              a native spoken screen-reader pass.
+            </p>
+          </details>
+        </div>
+      </section>
+      <footer class="wrap">
+        <p>
+          Built by Harsh Kashyap with Codex assistance. Independent study; no
+          affiliation or endorsement implied.
+        </p>
+        <p>
+          ARC question text and derived order packs: AI2, CC BY-SA 4.0. Original
+          code: MIT. Saved numeric measurements are labeled throughout.
+        </p>
+      </footer>
+    </main>
+    <!-- EDITOR -->
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
