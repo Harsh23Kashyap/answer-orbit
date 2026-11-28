@@ -1,0 +1,249 @@
+{
+  "state": "prospective; zero ARC forwards",
+  "utc": "2026-11-28T15:50:11.593972+00:00",
+  "input_commit": "c9942174bc3f7a077f3a9a8708d1f0356eca6d3c",
+  "files": [
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 12769,
+      "sha256": "2367aa406f6d62f1394c39edb81043a0f20db37e96b12454c2c4291ab8a276ed",
+      "committed": true
+    },
+    {
+      "path": "requirements.lock",
+      "bytes": 660,
+      "sha256": "e95c434040d898cac94980f5cedbea3b58cbbf02775e2f71168f2ec04be6b1da",
+      "committed": true
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 211,
+      "sha256": "6ac223bdf797b6c47cba47c9d4dc2d5cd968c3570cf6b6c82326832f0415ec08",
+      "committed": true
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 1676,
+      "sha256": "540aae99c89c7f0baabba96466f407369939dbe18ed23fc066bbbf6978dc9150",
+      "committed": true
+    },
+    {
+      "path": "SOURCE_COVERAGE.md",
+      "bytes": 4453,
+      "sha256": "0507a91adf3c77961e69b043b1a67ad2a3324107d188da50800906df9286d2cf",
+      "committed": true
+    },
+    {
+      "path": "DATA-LICENSE.md",
+      "bytes": 1225,
+      "sha256": "40a297013ad4ae52749c78194a3e1324dfe02d96146a3a80c42c475d03cf1d0e",
+      "committed": true
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1294,
+      "sha256": "e0588760bc45b9704b8e57fbe0338cc35a379e958e339d9f346da09c507b0088",
+      "committed": true
+    },
+    {
+      "path": "src/core.py",
+      "bytes": 7057,
+      "sha256": "814919b3de1412bd0ad1bdc0974045deac9b0977715584f17ca36e6262e3ef29",
+      "committed": true
+    },
+    {
+      "path": "src/native.py",
+      "bytes": 6687,
+      "sha256": "1994972b2e0735f5b203b7e574e1d1524c8ff81c43fe2b18e9c5f1e7b7893ffd",
+      "committed": true
+    },
+    {
+      "path": "src/prepare.py",
+      "bytes": 6794,
+      "sha256": "74ac71e982e4a7ed0e217e66020a2760d90270c17db56f836141ed43c3c1bcfd",
+      "committed": true
+    },
+    {
+      "path": "scripts/check_inputs.py",
+      "bytes": 7112,
+      "sha256": "eefb6ae1f093fcb64d47950fb626c0fcdd2286bf9941fce229681c0511ef8595",
+      "committed": true
+    },
+    {
+      "path": "scripts/check_receipts.py",
+      "bytes": 3179,
+      "sha256": "4199c67d19837f61bcbd7144995326443219a5a37c8526e96fbc7d7e343e10c5",
+      "committed": true
+    },
+    {
+      "path": "scripts/check_recheck.py",
+      "bytes": 2563,
+      "sha256": "d26ae7bc6fad78f402dfa94313de80f4b528176ec47cfa65e70abd2287087843",
+      "committed": true
+    },
+    {
+      "path": "scripts/check_results.py",
+      "bytes": 7937,
+      "sha256": "2a9add55c8a3669affe47b54b355cd36f3dc10f7e5c806e6dfa6db38e9b9374a",
+      "committed": true
+    },
+    {
+      "path": "scripts/check_vectors.py",
+      "bytes": 2124,
+      "sha256": "4bc9960a1a9975f54b88f0d05b0edce83bb7402480bb8ca5d8891375d38a5d2f",
+      "committed": true
+    },
+    {
+      "path": "scripts/freeze.py",
+      "bytes": 2790,
+      "sha256": "c57ab504562ba8784467dbd9f5be30783c5684f5baad6c099db10beaddc9d49a",
+      "committed": true
+    },
+    {
+      "path": "scripts/native_audit.py",
+      "bytes": 6863,
+      "sha256": "e6cdc0f6a238b04b241ff509241b0c1a097c551e3799504258ecdd9268fbc697",
+      "committed": true
+    },
+    {
+      "path": "scripts/preflight.py",
+      "bytes": 3172,
+      "sha256": "c4529efbb197451a35841cc8e835779ead81bac4964f92407d509a123404940b",
+      "committed": true
+    },
+    {
+      "path": "scripts/recheck.py",
+      "bytes": 5098,
+      "sha256": "15aae5ef3cb71ae4cb66f4770ba5ff218134b3065ff19a4187c792e9060ef879",
+      "committed": true
+    },
+    {
+      "path": "scripts/reproduce_vectors.py",
+      "bytes": 2416,
+      "sha256": "24af9d630e0a43c9f5462cd50ad6d8221149ec03f7566435a3ead93e70fe518a",
+      "committed": true
+    },
+    {
+      "path": "scripts/run.py",
+      "bytes": 5663,
+      "sha256": "8b694698e00b9ce5b2b2d95d8d156ac0029dc6edc74874449bcf21ae7f05998c",
+      "committed": true
+    },
+    {
+      "path": "scripts/validate.py",
+      "bytes": 2847,
+      "sha256": "333b9e01bad3220399df155d9c69553f5b427fd89f923eb3e50adda2dd3181da",
+      "committed": true
+    },
+    {
+      "path": "tests/test_audits.py",
+      "bytes": 12845,
+      "sha256": "df4444ef852f167003feff0f51545e1d771f65bdfb352fff3f6bf16af865d157",
+      "committed": true
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 4843,
+      "sha256": "e5ac62c7eaae437946511b1f160a2b36121bc834fecaf3a469725d13b69e36d1",
+      "committed": true
+    },
+    {
+      "path": "tests/test_freeze.py",
+      "bytes": 2175,
+      "sha256": "5cdbcbc6a50aa32c81c3127fc90c3cf4c9837f3c9e1a147afe3c9bede16f0177",
+      "committed": true
+    },
+    {
+      "path": "inputs/author-reading.json",
+      "bytes": 2963,
+      "sha256": "c926420232a14259ce3880263bea7441f5228618c846191cfc57e751fd3bdd67",
+      "committed": true
+    },
+    {
+      "path": "inputs/independent-preparation.json",
+      "bytes": 762,
+      "sha256": "0c54fb08ff29575b38e4ce6ed5529e0389ec95e9b2a724d85f11fe48cf5aa9a6",
+      "committed": true
+    },
+    {
+      "path": "inputs/model-artifacts.json",
+      "bytes": 1188,
+      "sha256": "287769d85fab59a2329385dee8151da7b6a386eca6f8d8342b5752f1d7d1dec7",
+      "committed": true
+    },
+    {
+      "path": "inputs/published-vector-manifest.json",
+      "bytes": 992,
+      "sha256": "6e48756d4ea9c37e76c83fd022e2f9da202fc1a6d61412ace0a124169c3f0191",
+      "committed": true
+    },
+    {
+      "path": "inputs/runtime.json",
+      "bytes": 1155,
+      "sha256": "c7d88c6515449dd96e0a0314ab47772d1deeafbef2ef1c6030b19cd82f325bef",
+      "committed": true
+    },
+    {
+      "path": "inputs/selection.json",
+      "bytes": 1953621,
+      "sha256": "1a477af8d999fc32ff47a35bddc60d89c39ceac2b477f5036c2a320f978cf452",
+      "committed": true
+    },
+    {
+      "path": "inputs/source-artifacts.json",
+      "bytes": 748,
+      "sha256": "ce49d5f1d10eeb452a06c524a7b303c45177cf8e2f693ab996319a9422e84012",
+      "committed": true
+    },
+    {
+      "path": "results/published-reproduction.json",
+      "bytes": 968,
+      "sha256": "e356ffeb1a4f3d7244b1c9fb3ed5d6931b2a7d6e42147103f530fab523632d88",
+      "committed": true
+    },
+    {
+      "path": "results/published-validation.json",
+      "bytes": 129,
+      "sha256": "711fc88c5391d6276b89df323015d988687aa21e11aff0913ccd3a0d45e8c951",
+      "committed": true
+    },
+    {
+      "path": "FREEZE_INPUTS.txt",
+      "bytes": 760,
+      "sha256": "dc4e42673b1205eb6960645849c832a407dd5db8976a4fc58fe9e59ba7f94b14",
+      "committed": true
+    },
+    {
+      "path": "inputs/private/cases.json",
+      "bytes": 3032757,
+      "sha256": "82740b98dd24f8ced64eebd8fdeaf9c570640cb6aa0fbb4b8de62e691be36656",
+      "committed": false
+    },
+    {
+      "path": "source/arc/README.md",
+      "bytes": 9001,
+      "sha256": "4a293e352253d771604725c978adcea71ee6504e89ed40e1cb0024ecafa9b37e",
+      "committed": false
+    },
+    {
+      "path": "source/arc/ARC-Challenge/validation-00000-of-00001.parquet",
+      "bytes": 55743,
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05",
+      "committed": false
+    },
+    {
+      "path": "source/arc/ARC-Challenge/test-00000-of-00001.parquet",
+      "bytes": 203808,
+      "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+      "committed": false
+    },
+    {
+      "path": "analysis/native-preflight-passed.json",
+      "bytes": 15899,
+      "sha256": "5726afcb8731653654ce1665f228294e2241b7f138da6629b3e58bff74157403",
+      "committed": false
+    }
+  ],
+  "native_preflight_calls": 32,
+  "scope": "Two retained authored fixture passes (16 calls each); first followed by formatting/runtime/evidence-retention changes, final exact scoring-code binding passed. Published example-vector outcomes are separate prior targets, not ARC outputs."
+}
