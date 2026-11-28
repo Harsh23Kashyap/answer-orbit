@@ -1,0 +1,81 @@
+{
+  "repo": "ASTRAL-Group/BDC-mitigation-assessment",
+  "revision": "27dba45e8071b42ff1c7eb9d28cf6d5816f78363",
+  "root_license": null,
+  "total_tree_blobs": 3174,
+  "selected_readonly": [
+    {
+      "path": "README.md",
+      "bytes": 8050,
+      "git_blob": "237e8ed0be69260fa30686b24f4f495f2061b46e",
+      "sha256": "5a2645285caf98a587165e5d7b2dc744e37ca4f0694709a93223e56dba9d3ce7",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 179
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 894,
+      "git_blob": "5e0fcd0effd3e08c872cba38a0204932b71be170",
+      "sha256": "31f90649690b2647c10e3ab8b2e334237d141d12516fb7b7972d62bedb19dfda",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 52
+    },
+    {
+      "path": "example/calculate_metrics.ipynb",
+      "bytes": 1296,
+      "git_blob": "79d201b85ce234958d473f406b946226dc7c98d8",
+      "sha256": "a63a024c8a4951c7e1a67a47213e80a2dde5503e890ca2748e6d95c47ed8a511",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 60
+    },
+    {
+      "path": "src/evaluation/eval_arc_c.py",
+      "bytes": 4657,
+      "git_blob": "9a4aecd2a1c76d3e549539f0bd543a002905a49a",
+      "sha256": "6ec4adddd3288e1a0326acf92692e4cc995386823e4ca00da7f8cf24cb674381",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 82
+    },
+    {
+      "path": "src/evaluation/eval_utils.py",
+      "bytes": 5548,
+      "git_blob": "10f56836ae11dfbea807606beee308640119fdc2",
+      "sha256": "0e780710bff3ff0fc110995255d149280910fde76c1a03913c1552074e939765",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 155
+    },
+    {
+      "path": "src/mitigation/formatting.py",
+      "bytes": 8156,
+      "git_blob": "65ad0626b0fcedcef0b77c76a4fed2ec138fe355",
+      "sha256": "ba77c0041247b005be333998b0be2f01e56799eee95d3d7b7b2cbb5548880223",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 124
+    },
+    {
+      "path": "src/mitigation/mitigation_arc_c.py",
+      "bytes": 22910,
+      "git_blob": "0b0e004d23c6459d236af329a6304f2030369cb0",
+      "sha256": "e835c2363ed62c75014b83a06ee1512161fe48114031bccc080574a556f0b6bd",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 416
+    },
+    {
+      "path": "src/mitigation/chat_utils.py",
+      "bytes": 2760,
+      "git_blob": "a6eafa66c73d3c46a3df37aa7c4c103a8cadbc49",
+      "sha256": "2280be12f9fc276a14f43f076de6f6a503139cd5d6da260a48006e63ec521b98",
+      "reading": "full file read through EOF",
+      "executed": false,
+      "physical_lines": 67
+    }
+  ],
+  "excluded": "All other 3166 blobs not acquired/read; no author code executed or redistributed. ASTRA is a different VLM jailbreak project and not the selected contamination artifact."
+}

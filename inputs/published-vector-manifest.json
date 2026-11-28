@@ -1,0 +1,27 @@
+{
+  "revision": "27dba45e8071b42ff1c7eb9d28cf6d5816f78363",
+  "files": [
+    {
+      "path": "example/results/llama_31_8b_clean_typo.npy",
+      "bytes": 9504,
+      "sha256": "bd7b2020e1a44e2880187fc3d18499563b0702917569b823df48b2447f45c956",
+      "git_blob": "8dff8a6044f901c4289cd80e72d05c3e0737fb13",
+      "values_inspected": false
+    },
+    {
+      "path": "example/results/llama_31_8b_clean_vanilla.npy",
+      "bytes": 9504,
+      "sha256": "5487e87536b8172064181b067cb04f42552642faea0a7f0ae52561d08689f2e7",
+      "git_blob": "949782405334d47781f7b2fce2a5bad75a5cd6c9",
+      "values_inspected": false
+    },
+    {
+      "path": "example/results/llama_31_8b_conta_typo.npy",
+      "bytes": 9504,
+      "sha256": "e824734ad2210af9b006dcb29e0a0368fdc40fd760ae79ab3a8e24b96c26a8a6",
+      "git_blob": "3e453fb8c4075dbcb9fc84582e44163967645e60",
+      "values_inspected": false
+    }
+  ],
+  "scope": "Opaque byte acquisition; no vector endpoint calculated; no author code executed."
+}

@@ -1,0 +1,44 @@
+{
+  "source_revision": "27dba45e8071b42ff1c7eb9d28cf6d5816f78363",
+  "fidelity": {
+    "n": 1172,
+    "transitions": [
+      [
+        200,
+        36
+      ],
+      [
+        22,
+        914
+      ]
+    ],
+    "matches": 1114,
+    "agreement": 0.9505119453924915,
+    "left_correct": 936,
+    "right_correct": 950,
+    "left_accuracy": 0.7986348122866894,
+    "right_accuracy": 0.810580204778157,
+    "difference": 0.011945392491467532
+  },
+  "resistance": {
+    "n": 1172,
+    "transitions": [
+      [
+        117,
+        119
+      ],
+      [
+        7,
+        929
+      ]
+    ],
+    "matches": 1046,
+    "agreement": 0.8924914675767918,
+    "left_correct": 936,
+    "right_correct": 1048,
+    "left_accuracy": 0.7986348122866894,
+    "right_accuracy": 0.89419795221843,
+    "difference": 0.09556313993174059
+  },
+  "scope": "Published binary correctness-vector reproduction only; no new contamination intervention or predicted answer identities are available."
+}

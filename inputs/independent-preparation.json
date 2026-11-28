@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "source_rows": 1471,
+  "selected": 240,
+  "requests": 5760,
+  "counts": {
+    "development": {
+      "source": 299,
+      "eligible": 280,
+      "selected": 80,
+      "exclusions": {
+        "position_reference": 12,
+        "duplicate_question": 2,
+        "not_four_choices": 4,
+        "ambiguous_choice_or_gold": 1
+      }
+    },
+    "test": {
+      "source": 1172,
+      "eligible": 1107,
+      "selected": 160,
+      "exclusions": {
+        "position_reference": 51,
+        "not_four_choices": 7,
+        "duplicate_question": 6,
+        "ambiguous_choice_or_gold": 1
+      }
+    }
+  },
+  "source_forwards": 0,
+  "scope": "Independent full source/schema/filter/rank/mapping/token reconstruction; no model or endpoint calculation."
+}

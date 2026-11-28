@@ -1,0 +1,24 @@
+{
+  "repository": "allenai/ai2_arc",
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "license": "cc-by-sa-4.0",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9001,
+      "sha256": "4a293e352253d771604725c978adcea71ee6504e89ed40e1cb0024ecafa9b37e"
+    },
+    {
+      "path": "ARC-Challenge/validation-00000-of-00001.parquet",
+      "bytes": 55743,
+      "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+    },
+    {
+      "path": "ARC-Challenge/test-00000-of-00001.parquet",
+      "bytes": 203808,
+      "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+    }
+  ],
+  "native_forwards": 0,
+  "scope": "Input acquisition only; original questions/answers not scored."
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+analysis/
+papers/
+source/
+inputs/private/
+results/private/
+website/qa/
+website/dist/
+PROTOCOL_DRAFT.md

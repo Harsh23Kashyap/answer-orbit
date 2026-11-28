@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "vectors": 3,
+  "rows_per_vector": 1172,
+  "paired_transition_tables": 2,
+  "author_code_executed": false
+}
