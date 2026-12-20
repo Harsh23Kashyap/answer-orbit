@@ -13,6 +13,10 @@
     "website/template.html": {
       "before": "7e05004cbb9613844f92161d33d319e376f4ae3ca69f51fc58aa59a12129f369",
       "after": "5a313abcee8bf78737cccdfc13c350990ff1730df686c83705eb5def8c202fd2"
+    },
+    "README.md": {
+      "before": "fd4830bb577631ad3d7cb9a9ac49ef187de61792740491554b8470f35ceaceb8",
+      "after": "4f6d369b92682fa07a31aef567d58ec2d5c910a93ab87d1586e8846c46a23130"
     }
   }
 }

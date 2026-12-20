@@ -31,6 +31,9 @@ Four independently rendered figures are available as SVG and PNG under website/f
 
 The public numeric checks require Python 3.12 and NumPy 2.5.5; they do not load a model or reconstruct withheld token input files.
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3 -m venv .venv-public
 .venv-public/bin/python -m pip install numpy==2.5.5
