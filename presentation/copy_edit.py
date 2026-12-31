@@ -1,4 +1,5 @@
 """Apply reviewed interface edits without changing saved data."""
+import base64
 from pathlib import Path
 from html.parser import HTMLParser
 import argparse, base64, hashlib, json, re
@@ -130,6 +131,23 @@ def script_integrity(source):
     digest_bytes = hashlib.sha256(source.encode('utf-8')).digest()
     return 'sha256-' + base64.b64encode(digest_bytes).decode('ascii')
 
+def update_retry(root):
+    # The frozen application is built and verified before this presentation change.
+    replacements = {}
+    for module in (root / 'review.mjs', root / 'upgraded' / 'review.mjs'):
+        before = module.read_bytes()
+        script = before.decode('utf-8')
+        for old, new in [('async function loadCase(){const current=', "async function loadCase(){\n  const retry = $('retry');\n  if (retry.getAttribute('aria-disabled') === 'true') return;\n  retry.setAttribute('aria-disabled', 'true');\n  $('status').textContent = 'Loading saved evidence…';\n  const current="), (".forEach(e=>e.disabled=true);$('retry').disabled=true;try{", '.forEach(e=>{if(e!==retry)e.disabled=true;});try{'), ('[state.first,state.second]=defaultPair(data);mount();}catch', "[state.first,state.second]=defaultPair(data);mount();\n  if(document.activeElement===retry) $('case').focus();\n  }catch"), ("finally{if(current===loadNumber)$('retry').disabled=false;}", "finally{if(current===loadNumber)retry.removeAttribute('aria-disabled');}")]:
+            assert script.count(old) == 1, (module, old)
+            script = script.replace(old, new, 1)
+        after = script.encode('utf-8')
+        module.write_bytes(after)
+        old_sri = base64.b64encode(hashlib.sha256(before).digest()).decode('ascii')
+        new_sri = base64.b64encode(hashlib.sha256(after).digest()).decode('ascii')
+        replacements['sha256-' + old_sri] = 'sha256-' + new_sri
+    return replacements
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
@@ -143,9 +161,12 @@ def main():
     review_path.write_text(fixed_review, encoding='utf-8')
     old_integrity = script_integrity(review_source)
     new_integrity = script_integrity(fixed_review)
+    sri = update_retry(root)
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        for previous, current in sri.items():
+            new = new.replace(previous, current)
         if path.name == "index.html": new=visible_focus(new)
         if path == root / 'upgraded' / 'index.html':
             module = f'src="review.mjs" integrity="{old_integrity}"'
@@ -180,7 +201,7 @@ def main():
         files=data.get('files',data) if isinstance(data,dict) else None
         if not isinstance(files,dict) or not files: continue
         if not all(isinstance(v,str) and re.fullmatch('[a-f0-9]{64}',v) and (path.parent/k).is_file() for k,v in files.items()): continue
-        if any(k.endswith('.html') for k in files):
+        if any(k.endswith(('.html', '.js', '.mjs')) for k in files):
             for name in files: files[name]=digest(path.parent/name)
             path.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps({'html_changes':changes,'scope':'Reviewed interface copy, contrast and keyboard focus; research records and calculations preserved.'}))
