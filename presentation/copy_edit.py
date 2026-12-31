@@ -173,6 +173,10 @@ def main():
         for previous, current in sri.items():
             new = new.replace(previous, current)
         if path.name == "index.html": new=visible_focus(new)
+        if 'id="case-select"' in new:
+            compact_choice = '<style>@media(max-width:360px){#case-select{appearance:none;text-overflow:ellipsis;overflow:hidden;min-inline-size:0;max-inline-size:100%;padding-inline-end:26px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 12px center,right 7px center;background-size:5px 5px;background-repeat:no-repeat}}</style>'
+            new = new.replace('</head>', compact_choice + '</head>', 1)
+
         if path == root / 'upgraded' / 'index.html':
             head_end = re.findall(r"</head>\s*<body>", new)
             assert new.count('id="ui-toolbar"') == 1 and len(head_end) == 1
