@@ -1,7 +1,7 @@
-"""Apply reviewed copy edits to HTML text without changing scripts or saved data."""
+"""Apply reviewed interface edits without changing saved data."""
 from pathlib import Path
 from html.parser import HTMLParser
-import argparse, hashlib, json, re
+import argparse, base64, hashlib, json, re
 
 REPLACEMENTS = {
     'What it set out to do.': 'Research question.',
@@ -126,17 +126,35 @@ def visible_focus(source):
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def script_integrity(source):
+    digest_bytes = hashlib.sha256(source.encode('utf-8')).digest()
+    return 'sha256-' + base64.b64encode(digest_bytes).decode('ascii')
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
+    # Reject a duplicate order without clearing the review of the unchanged pair.
+    review_path = root / 'upgraded' / 'review.mjs'
+    review_source = review_path.read_text(encoding='utf-8')
+    duplicate_handler = "state.verdict=null;$(id).value=String(state[id]);render();$('error').hidden=false;$('error').textContent=e.message;$('export').disabled=true;"
+    restore_selection = "$(id).value=String(state[id]);$('error').hidden=false;$('error').textContent=e.message;"
+    assert review_source.count(duplicate_handler) == 1, 'Unexpected upgraded duplicate-order handler'
+    fixed_review = review_source.replace(duplicate_handler, restore_selection)
+    review_path.write_text(fixed_review, encoding='utf-8')
+    old_integrity = script_integrity(review_source)
+    new_integrity = script_integrity(fixed_review)
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
         if path.name == "index.html": new=visible_focus(new)
+        if path == root / 'upgraded' / 'index.html':
+            module = f'src="review.mjs" integrity="{old_integrity}"'
+            assert new.count(module) == 1, 'Missing integrity hash for the upgraded review'
+            new = new.replace(module, f'src="review.mjs" integrity="{new_integrity}"')
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
-    # Only file inventories are refreshed; scientific records are never edited.
+    # Refresh file inventories after editing the served interface.
     for path in sorted(root.rglob('*manifest*.json'),key=lambda p:(-len(p.parts),p.name=='presentation-manifest.json',p.name)):
         try: data=json.loads(path.read_text())
         except (ValueError,UnicodeDecodeError): continue
