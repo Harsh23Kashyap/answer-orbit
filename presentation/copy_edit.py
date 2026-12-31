@@ -166,13 +166,14 @@ def main():
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
-        for previous, current in sri.items():
-            new = new.replace(previous, current)
-        if path.name == "index.html": new=visible_focus(new)
         if path == root / 'upgraded' / 'index.html':
             module = f'src="review.mjs" integrity="{old_integrity}"'
             assert new.count(module) == 1, 'Missing integrity hash for the upgraded review'
             new = new.replace(module, f'src="review.mjs" integrity="{final_integrity}"')
+        for previous, current in sri.items():
+            new = new.replace(previous, current)
+        if path.name == "index.html": new=visible_focus(new)
+        if path == root / 'upgraded' / 'index.html':
             head_end = re.findall(r"</head>\s*<body>", new)
             assert new.count('id="ui-toolbar"') == 1 and len(head_end) == 1
             inline_toolbar = """<style id="inline-page-tools">
