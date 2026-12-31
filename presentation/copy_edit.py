@@ -160,8 +160,9 @@ def main():
     fixed_review = review_source.replace(duplicate_handler, restore_selection)
     review_path.write_text(fixed_review, encoding='utf-8')
     old_integrity = script_integrity(review_source)
-    new_integrity = script_integrity(fixed_review)
+    intermediate_integrity = script_integrity(fixed_review)
     sri = update_retry(root)
+    final_integrity = sri[intermediate_integrity]
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
@@ -171,7 +172,7 @@ def main():
         if path == root / 'upgraded' / 'index.html':
             module = f'src="review.mjs" integrity="{old_integrity}"'
             assert new.count(module) == 1, 'Missing integrity hash for the upgraded review'
-            new = new.replace(module, f'src="review.mjs" integrity="{new_integrity}"')
+            new = new.replace(module, f'src="review.mjs" integrity="{final_integrity}"')
             head_end = re.findall(r"</head>\s*<body>", new)
             assert new.count('id="ui-toolbar"') == 1 and len(head_end) == 1
             inline_toolbar = """<style id="inline-page-tools">
