@@ -163,6 +163,17 @@ def main():
     intermediate_integrity = script_integrity(fixed_review)
     sri = update_retry(root)
     final_integrity = sri[intermediate_integrity]
+    # Use the visible order numbers as the speech-control name.
+    label_pattern = '        \'" aria-label="Order \' +\n        (i + 1) +\n        ", original choices " +\n        row.order.map((v) => v + 1).join(" ") +\n        ", top choice " +\n        (current.summary.per_order_predictions[i] + 1) +\n'
+    description = '        \'" aria-description="Original choice order; top choice \' +\n        (current.summary.per_order_predictions[i] + 1) +\n'
+    changed_controls = 0
+    for script_path in sorted(root.rglob('app.mjs')):
+        text = script_path.read_text()
+        if label_pattern in text:
+            assert text.count(label_pattern) == 1, script_path
+            script_path.write_text(text.replace(label_pattern, description, 1))
+            changed_controls += 1
+    assert changed_controls, 'Expected original order controls'
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
@@ -173,6 +184,7 @@ def main():
         for previous, current in sri.items():
             new = new.replace(previous, current)
         if path.name == "index.html": new=visible_focus(new)
+        new = new.replace('<div class="scoreboard" aria-label=', '<div class="scoreboard" role="group" aria-label=')
         if 'id="case-select"' in new:
             compact_choice = '<style>@media(max-width:360px){#case-select{appearance:none;text-overflow:ellipsis;overflow:hidden;min-inline-size:0;max-inline-size:100%;padding-inline-end:26px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 12px center,right 7px center;background-size:5px 5px;background-repeat:no-repeat}}</style>'
             new = new.replace('</head>', compact_choice + '</head>', 1)
