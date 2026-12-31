@@ -151,6 +151,25 @@ def main():
             module = f'src="review.mjs" integrity="{old_integrity}"'
             assert new.count(module) == 1, 'Missing integrity hash for the upgraded review'
             new = new.replace(module, f'src="review.mjs" integrity="{new_integrity}"')
+            head_end = re.findall(r"</head>\s*<body>", new)
+            assert new.count('id="ui-toolbar"') == 1 and len(head_end) == 1
+            inline_toolbar = """<style id="inline-page-tools">
+#ui-toolbar {
+  position: static !important;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin: 1rem auto;
+  flex-wrap: wrap;
+  cursor: auto !important;
+  touch-action: auto !important;
+}
+
+#ui-toolbar [title="Drag to reposition"] {
+  display: none !important;
+}
+</style>
+"""
+            new = new.replace(head_end[0], inline_toolbar + head_end[0], 1)
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
