@@ -148,6 +148,44 @@ def update_retry(root):
     return replacements
 
 
+def readable_choice_mapping(html):
+    figure = re.search(r'(<div class="hero-figure">\s*<svg\b.*?</svg>)', html, re.S)
+    if not figure or 'class="phone-choice-map"' in html:
+        return html
+
+    mapping = """
+          <dl class="phone-choice-map" aria-label="Original choice and displayed position">
+            <div><dt>Choice 1</dt><dd>Position C</dd></div>
+            <div><dt>Choice 2</dt><dd>Position A</dd></div>
+            <div><dt>Choice 3</dt><dd>Position D</dd></div>
+            <div><dt>Choice 4</dt><dd>Position B</dd></div>
+          </dl>"""
+    style = """
+<style>
+.phone-choice-map { display: none; }
+@media (max-width: 600px) {
+  .hero-figure > svg text { display: none; }
+  .phone-choice-map {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin: .5rem 0;
+    color: #edf3f5;
+    font-size: 1rem;
+  }
+  .phone-choice-map > div { padding: .4rem .55rem; border-inline-start: 3px solid; }
+  .phone-choice-map > div:nth-child(1) { border-color: #b8d2e4; }
+  .phone-choice-map > div:nth-child(2) { border-color: #e4b5a8; }
+  .phone-choice-map > div:nth-child(3) { border-color: #c8d5b7; }
+  .phone-choice-map > div:nth-child(4) { border-color: #dfcea4; }
+  .phone-choice-map dd { margin: 0; font-weight: 700; }
+}
+</style>
+"""
+    html = html[:figure.end()] + mapping + html[figure.end():]
+    return html.replace('</head>', style + '</head>', 1)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
@@ -176,7 +214,7 @@ def main():
     assert changed_controls, 'Expected original order controls'
     changes=[]
     for path in sorted(root.rglob('*.html')):
-        old=path.read_text();new=CopyEditor(old).edited()
+        old=path.read_text();new=readable_choice_mapping(CopyEditor(old).edited())
         if path == root / 'upgraded' / 'index.html':
             module = f'src="review.mjs" integrity="{old_integrity}"'
             assert new.count(module) == 1, 'Missing integrity hash for the upgraded review'
